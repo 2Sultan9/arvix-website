@@ -1107,4 +1107,4 @@ html[data-theme=dark] .foot[data-light=color] .foot-g b,html[data-theme=dark] .f
 @media (min-width:1001px){.mm-c{display:grid;grid-auto-flow:column;grid-auto-columns:max-content;column-gap:44px;flex-wrap:nowrap}.mm-all{grid-row:2;grid-column:1/span 2}}
 .foot ul.mails{display:flex;flex-direction:row;flex-wrap:wrap;justify-content:center;gap:12px 28px;margin:0 auto 44px;max-width:none}
 .foot ul.mails li{display:flex;flex-direction:row;align-items:center;gap:10px}
-@media (max-width:600px){.lk-t{font-size:25px}.lk-ct{font-size:18px}.lk{margin-inline:-8px}.foot ul.mails{flex-direction:column;align-items:center}}
+@media (max-width:600px){.lk-t{font-size:22px}.lk-ct{font-size:18px}.lk{margin-inline:-8px}.foot ul.mails{flex-direction:column;align-items:center}}
