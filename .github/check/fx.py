@@ -61,7 +61,7 @@ with sync_playwright() as p:
             pg.wait_for_timeout(800); snap(pg, f'lbx-{tag}'); pg.keyboard.press('Escape'); pg.wait_for_timeout(700)
         safe(leds)
         def wd():
-            into(pg, '.wdp', 700); pg.click('.wdp >> nth=3'); pg.wait_for_timeout(1000); snap(pg, f'wdp-{tag}'); pg.keyboard.press('Escape'); pg.wait_for_timeout(700)
+            into(pg, '.wdp', 700); pg.click('.wdp >> nth=3'); pg.wait_for_timeout(1400); snap(pg, f'wdp-{tag}'); pg.keyboard.press('Escape'); pg.wait_for_timeout(700)
         safe(wd)
         def band():
             into(pg, '.bn', 1200); snap(pg, f'band-{tag}', '.band')
@@ -77,12 +77,13 @@ with sync_playwright() as p:
             if not mob: pg.hover('.bt-t >> nth=4')
             else: pg.click('.bt-t >> nth=4')
             pg.wait_for_timeout(500); snap(pg, f'link-{tag}', '.link')
+            errs.append(tag+' BTLINE '+json.dumps(pg.evaluate("(()=>{const l=document.querySelector('.bt-line');const r=l.getBoundingClientRect();const cs=getComputedStyle(l);return [l.textContent.slice(0,40),Math.round(r.width),Math.round(r.height),cs.opacity,cs.color,cs.display]})()"),ensure_ascii=False))
         safe(bento)
         def batch():
-            into(pg, '.rig', 700); pg.click('.rig .go'); pg.wait_for_timeout(3600); snap(pg, f'batch-{tag}', '.rig')
+            into(pg, '.rig', 700); pg.click('.rig .go'); pg.wait_for_timeout(4000); snap(pg, f'batch-{tag}', '.rig')
         safe(batch)
         def price():
-            into(pg, '.tog', 700); snap(pg, f'price-{tag}', '#pricing' if pg.locator('#pricing').count() else '.tog')
+            into(pg, '.tog', 2200); snap(pg, f'price-{tag}', '#pricing' if pg.locator('#pricing').count() else '.tog')
         safe(price)
         def vers():
             into(pg, '.ver', 700); snap(pg, f'vers-{tag}', '#versions' if pg.locator('#versions').count() else '.ver')
