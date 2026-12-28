@@ -39,11 +39,18 @@ with sync_playwright() as p:
             safe(lambda: pg.mouse.move(5, 800))
         else:
             safe(lambda: pg.click('.mm-burger')); safe(lambda: pg.wait_for_timeout(600)); safe(lambda: snap(pg, f'burger-{tag}')); safe(lambda: pg.click('.mm-burger')); safe(lambda: pg.wait_for_timeout(300))
+        safe(lambda: into(pg, '.lv', 900)); safe(lambda: pg.click('.lv-p >> nth=4')); safe(lambda: pg.click('.lv-p >> nth=4')); safe(lambda: pg.wait_for_timeout(500)); safe(lambda: snap(pg, f'live-{tag}', '.live'))
+        safe(lambda: into(pg, '.ky', 900)); safe(lambda: pg.keyboard.press('F2')); safe(lambda: pg.wait_for_timeout(400)); safe(lambda: snap(pg, f'keys-{tag}', '.keys'))
+        safe(lambda: pg.keyboard.press('Control+KeyK')); safe(lambda: pg.wait_for_timeout(300)); safe(lambda: pg.keyboard.type('ت' if loc.startswith('ar') else 're')); safe(lambda: pg.wait_for_timeout(300)); safe(lambda: snap(pg, f'keys2-{tag}', '.ky-scr'))
+        safe(lambda: into(pg, '.gm', 2200)); safe(lambda: snap(pg, f'map-{tag}', '.gmap'))
+        safe(lambda: into(pg, '.dv', 1500)); safe(lambda: snap(pg, f'dev-{tag}', '.devs'))
+        safe(lambda: pg.click('.dv-seg button >> nth=2')); safe(lambda: pg.wait_for_timeout(1100)); safe(lambda: snap(pg, f'dev2-{tag}', '.dv-stage'))
+        safe(lambda: into(pg, '.leds', 700)); safe(lambda: pg.click('.leds li >> nth=1')); safe(lambda: pg.wait_for_timeout(900)); safe(lambda: snap(pg, f'xp-{tag}')); safe(lambda: pg.keyboard.press('Escape')); safe(lambda: pg.wait_for_timeout(700))
         safe(lambda: into(pg, '.bn', 1200)); safe(lambda: snap(pg, f'band-{tag}', '.band'))
         safe(lambda: pg.click('.bn-next')); safe(lambda: pg.wait_for_timeout(1300)); safe(lambda: snap(pg, f'band2-{tag}', '.band'))
         safe(lambda: into(pg, '.lk', 2600)); safe(lambda: snap(pg, f'link-{tag}', '.link'))
         pg.evaluate("document.querySelector('.foot').scrollIntoView({block:'start'})"); pg.wait_for_timeout(700)
-        for k in (0, 1, 2, 3):
+        for k in ():
             safe(lambda: snap(pg, f'foot{k}-{tag}'))
             safe(lambda: pg.click('.lamp')); safe(lambda: pg.wait_for_timeout(500))
         safe(lambda: pg.click('.cp >> nth=0')); safe(lambda: pg.wait_for_timeout(500)); safe(lambda: snap(pg, f'copy-{tag}', '.mails'))
