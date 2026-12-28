@@ -1149,7 +1149,7 @@ html[data-theme=dark] .foot[data-light=color] .foot-g b,html[data-theme=dark] .f
 .lv-je{width:100%;border-collapse:collapse;font-size:12.5px}
 .lv-je th{text-align:start;color:var(--dim);font-weight:800;padding:0 0 6px}.lv-je th:not(:first-child),.lv-je td:not(:first-child){text-align:end}
 .lv-je td{padding:5px 0;border-top:1px solid var(--line);font-variant-numeric:tabular-nums}
-.lv-je tr.fl td{animation:lvFl 1s var(--ease)}
+.lv-je tr.lvfl td{animation:lvFl 1s var(--ease)}
 @keyframes lvFl{0%{background:rgba(var(--mk),.7)}100%{background:transparent}}
 .lv-pf{display:grid;gap:8px}
 .lv-pf div{display:flex;justify-content:space-between;font-size:13px}.lv-pf div span{font-weight:800;font-variant-numeric:tabular-nums}
@@ -1277,3 +1277,4 @@ html[dir=rtl] .dv[data-v="1"] .lap{transform:translateX(calc(min(15vw,170px)*-.4
 html[dir=rtl] .dv[data-v="2"] .phn{transform:translateX(calc(min(56vw,620px)*.46)) translateZ(80px) scale(1.5)}
 @media (max-width:700px){.lap{width:66vw}.phn{width:22vw;margin-inline-start:-5vw!important}.dv-stage{height:62vw}
   .dv[data-v="2"] .phn{transform:translateX(-30vw) translateZ(80px) scale(1.55)}html[dir=rtl] .dv[data-v="2"] .phn{transform:translateX(30vw) translateZ(80px) scale(1.55)}}
+.gm-c{width:min(100%,620px);max-height:none;justify-self:center}

@@ -627,7 +627,7 @@ function render(flash){
   pbtn.forEach(function(b,i){var l=left(i);b.querySelector('.st').textContent=l+' '+t.left;b.classList.toggle('low',l<=5);b.disabled=l<=0;b.style.opacity=l<=0?.45:''});
   st.innerHTML=P.map(function(p,i){var l=left(i),pc=Math.max(0,l/p[3]*100);return '<div class="'+(l<=5?'low':'')+'"><span style="text-align:start;font-weight:700">'+p[0]+'</span><span>'+l+'</span><i><b style="width:'+pc+'%"></b></i></div>'}).join('');
   var rows=[[t.cash,s.r,0],[t.sales,0,s.r],[t.cogs,s.c,0],[t.inv_acc,0,s.c]],ch=s.r!==prevS.r;
-  je.innerHTML=rows.map(function(r){return '<tr class="'+(ch&&s.r?'fl':'')+'"><td>'+r[0]+'</td><td>'+(r[1]?axMoney(r[1]):'')+'</td><td>'+(r[2]?axMoney(r[2]):'')+'</td></tr>'}).join('');
+  je.innerHTML=rows.map(function(r){return '<tr class="'+(ch&&s.r?'lvfl':'')+'"><td>'+r[0]+'</td><td>'+(r[1]?axMoney(r[1]):'')+'</td><td>'+(r[2]?axMoney(r[2]):'')+'</td></tr>'}).join('');
   pf.innerHTML='<div>'+t.rev+'<span>'+axMoney(s.r)+'</span></div><div>'+t.cost+'<span>'+axMoney(s.c)+'</span></div><div class="net">'+t.net+'<span>'+axMoney(s.r-s.c)+'</span></div>';
   prevS=s}
 function add(i,d){i=+i;var q=(lines[i]||0)+d;if(q<0)q=0;if(d>0&&left(i)<=0)return;lines[i]=q;if(q&&order.indexOf(i)<0)order.push(i);if(!q)order=order.filter(function(x){return x!==i});render(d>0&&q===1?i:-1)}
@@ -688,7 +688,7 @@ addEventListener('blur',function(){[].forEach.call(root.querySelectorAll('.ky-k.
 (function(){
 var root=document.querySelector('.gm');if(!root)return;
 var t=JSON.parse(root.getAttribute('data-t')),cv=root.querySelector('.gm-c'),ctx=cv.getContext('2d'),card=root.querySelector('.gm-card'),leg=root.querySelector('.gm-leg');
-var raw=atob(root.getAttribute('data-land')),W=160,H=80,pts=[];
+var raw=atob(root.getAttribute('data-land')),W=240,H=120,pts=[];
 for(var j=0;j<H;j++)for(var i=0;i<W;i++){var bit=j*W+i;if(raw.charCodeAt(bit>>3)&(128>>(bit&7))){pts.push([(90-(j+.5)*180/H)*Math.PI/180,(-180+(i+.5)*360/W)*Math.PI/180])}}
 var D=Math.PI/180,sites=t.sites.map(function(s){return {n:s[0],ty:s[1],la:s[2]*D,lo:s[3]*D}});
 var routes=t.routes.map(function(r,k){return {a:r[0],b:r[1],m:r[2],off:k*.17,dur:r[2]==='air'?4200:r[2]==='sea'?7600:6200}});
@@ -712,7 +712,7 @@ function draw(now){raf=0;var T=now-t0;
   ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,S,S);
   /* sphere */
   ctx.beginPath();ctx.arc(cx,cy,R,0,7);ctx.fillStyle='rgba('+col.rgb+',.035)';ctx.fill();ctx.lineWidth=1.5;ctx.strokeStyle='rgba('+col.rgb+',.22)';ctx.stroke();
-  var ds=Math.max(1.3,R/120);
+  var ds=Math.max(1.1,R/170);
   for(var i=0;i<pts.length;i++){var p=proj(pts[i][0],pts[i][1]);if(p.z<=0)continue;ctx.fillStyle='rgba('+col.rgb+','+(0.12+p.z*.32).toFixed(3)+')';ctx.fillRect(p.x-ds/2,p.y-ds/2,ds,ds)}
   /* routes */
   routes.forEach(function(r){ctx.beginPath();var started=false;for(var k=0;k<=40;k++){var q=arcPt(r,k/40);if(q.z<-.05){started=false;continue}if(!started){ctx.moveTo(q.x,q.y);started=true}else ctx.lineTo(q.x,q.y)}
@@ -724,7 +724,7 @@ function draw(now){raf=0;var T=now-t0;
     if(s.ty==='f'){ctx.fillStyle=col.txt;ctx.fillRect(p.x-r,p.y-r,r*2,r*2);ctx.strokeRect(p.x-r,p.y-r,r*2,r*2)}
     else{ctx.beginPath();ctx.arc(p.x,p.y,r,0,7);ctx.fillStyle=s.ty==='w'?col.panel:col.acc;ctx.fill();ctx.stroke()}
     if(on){ctx.beginPath();ctx.arc(p.x,p.y,r+6+Math.sin(T/300)*1.5,0,7);ctx.lineWidth=1.5;ctx.strokeStyle='rgba('+col.rgb+',.5)';ctx.stroke()}
-    ctx.font='800 '+Math.max(11,Math.round(R/24))+'px '+(document.documentElement.lang==='ar'?'Tajawal':'Archivo')+',sans-serif';ctx.fillStyle=col.txt;ctx.textAlign='center';ctx.fillText(s.n,p.x,p.y-r-8)});
+    if(S<520&&!on)return;ctx.font='800 '+Math.max(12,Math.round(R/24))+'px '+(document.documentElement.lang==='ar'?'Tajawal':'Archivo')+',sans-serif';ctx.fillStyle=col.txt;ctx.textAlign='center';ctx.fillText(s.n,p.x,p.y-r-8)});
   if(vis)raf=requestAnimationFrame(draw)}
 function showCard(k){cur=k;var s=sites[k],n=routes.filter(function(r){return r.a===k||r.b===k}).length;
   card.innerHTML='<b>'+s.n+'</b><span class="ty">'+t.types[s.ty]+'</span><div class="sh">'+n+' '+t.ships+'</div>';card.classList.remove('sw');void card.offsetWidth;card.classList.add('sw')}
