@@ -25,7 +25,7 @@ jobs:
           sleep 2
           T=http://127.0.0.1:8080; [ -s .github/check/target ] && T=$(head -1 .github/check/target)
           for pg in / /ar.html; do echo "LINKS $pg"; curl -sL "$T$pg" | grep -oE 'releases/download/v[0-9.]+/[A-Za-z-]+[0-9.]+\.(exe|apk)|youtube\.com/@[A-Za-z_.]+|facebook\.com/share/[A-Za-z0-9]+|instagram\.com/[a-z.]+|wa\.me/[0-9]+|tiktok|linkedin|x\.com/|r62ZGEpplco' | sort -u; done
-          python .github/check/mobile.py "$T" out
+          if grep -qs fx .github/check/mode; then python .github/check/fx.py "$T" out; else python .github/check/mobile.py "$T" out; fi
       - uses: actions/upload-artifact@v4
         if: always()
         with:
