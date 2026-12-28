@@ -13,6 +13,9 @@ def snap(pg, name, sel=None, clip=None):
     else:
         pg.screenshot(path=p, clip=clip) if clip else pg.screenshot(path=p)
     shots.append(p)
+def safe(f):
+    try: f()
+    except Exception as e: errs.append('STEP ' + str(e).split('\n')[0][:200])
 def into(pg, sel, wait=900):
     pg.evaluate(f"document.querySelector('{sel}').scrollIntoView({{block:'center'}})"); pg.wait_for_timeout(wait)
 with sync_playwright() as p:
@@ -28,23 +31,22 @@ with sync_playwright() as p:
         tag = f'{w}-{loc[:2]}-{cs}'
         pg.evaluate('window.scrollTo(0,0)'); pg.wait_for_timeout(300)
         if not mob:
-            pg.hover('.mm-b >> nth=0'); pg.wait_for_timeout(700); snap(pg, f'menu0-{tag}', clip={'x': 0, 'y': 0, 'width': w, 'height': 460})
-            pg.hover('.mm-b >> nth=1'); pg.wait_for_timeout(150); snap(pg, f'menu1mid-{tag}', clip={'x': 0, 'y': 0, 'width': w, 'height': 460})
-            pg.wait_for_timeout(600); snap(pg, f'menu1-{tag}', clip={'x': 0, 'y': 0, 'width': w, 'height': 460})
-            pg.mouse.move(5, 800); pg.wait_for_timeout(500)
-            pg.hover('.btn >> nth=0'); pg.wait_for_timeout(300); snap(pg, f'btnhover-{tag}', clip={'x': 0, 'y': 0, 'width': w, 'height': 90})
-            pg.mouse.move(5, 800)
+            safe(lambda: pg.hover('.mm-b >> nth=0')); safe(lambda: pg.wait_for_timeout(700)); safe(lambda: snap(pg, f'menu0-{tag}', clip={'x': 0, 'y': 0, 'width': w, 'height': 460}))
+            safe(lambda: pg.hover('.mm-b >> nth=1')); safe(lambda: pg.wait_for_timeout(150)); safe(lambda: snap(pg, f'menu1mid-{tag}', clip={'x': 0, 'y': 0, 'width': w, 'height': 460}))
+            safe(lambda: pg.wait_for_timeout(600)); safe(lambda: snap(pg, f'menu1-{tag}', clip={'x': 0, 'y': 0, 'width': w, 'height': 460}))
+            safe(lambda: pg.mouse.move(5, 800)); safe(lambda: pg.wait_for_timeout(500))
+            safe(lambda: pg.hover('.btn >> nth=0')); safe(lambda: pg.wait_for_timeout(300)); safe(lambda: snap(pg, f'btnhover-{tag}', clip={'x': 0, 'y': 0, 'width': w, 'height': 90}))
+            safe(lambda: pg.mouse.move(5, 800))
         else:
-            pg.click('.mm-burger'); pg.wait_for_timeout(600); snap(pg, f'burger-{tag}'); pg.click('.mm-burger'); pg.wait_for_timeout(300)
-        into(pg, '.bn', 1200); snap(pg, f'band-{tag}', '.band')
-        pg.click('.bn-next'); pg.wait_for_timeout(1300); snap(pg, f'band2-{tag}', '.band')
-        into(pg, '.lk', 2600); snap(pg, f'link-{tag}', '.link')
+            safe(lambda: pg.click('.mm-burger')); safe(lambda: pg.wait_for_timeout(600)); safe(lambda: snap(pg, f'burger-{tag}')); safe(lambda: pg.click('.mm-burger')); safe(lambda: pg.wait_for_timeout(300))
+        safe(lambda: into(pg, '.bn', 1200)); safe(lambda: snap(pg, f'band-{tag}', '.band'))
+        safe(lambda: pg.click('.bn-next')); safe(lambda: pg.wait_for_timeout(1300)); safe(lambda: snap(pg, f'band2-{tag}', '.band'))
+        safe(lambda: into(pg, '.lk', 2600)); safe(lambda: snap(pg, f'link-{tag}', '.link'))
         pg.evaluate("document.querySelector('.foot').scrollIntoView({block:'start'})"); pg.wait_for_timeout(700)
-        for k in range(4):
-            snap(pg, f'foot{k}-{tag}', '.foot .word, .foot .lamp-row, .foot .mails' if False else None,
-                 clip=None)
-            pg.click('.lamp'); pg.wait_for_timeout(500)
-        pg.click('.cp >> nth=0'); pg.wait_for_timeout(500); snap(pg, f'copy-{tag}', '.mails')
+        for k in (0, 1, 2, 3):
+            safe(lambda: snap(pg, f'foot{k}-{tag}'))
+            safe(lambda: pg.click('.lamp')); safe(lambda: pg.wait_for_timeout(500))
+        safe(lambda: pg.click('.cp >> nth=0')); safe(lambda: pg.wait_for_timeout(500)); safe(lambda: snap(pg, f'copy-{tag}', '.mails'))
         r = pg.evaluate("({W:document.documentElement.clientWidth, sw:document.documentElement.scrollWidth, light:document.querySelector('.foot').getAttribute('data-light')})")
         r['tag'] = tag; print(json.dumps(r))
         ctx.close()
