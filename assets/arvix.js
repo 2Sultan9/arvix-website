@@ -18,7 +18,7 @@ thm.addEventListener('click',function(){
 })();
 /* install buttons follow the newest release on GitHub; the written links stay if the list cannot be read */
 (function(){
-var R=[['arvix-releases',/^Arvix-Setup-[\d.]+\.exe$/i,'arvix-win'],['arvix-releases',/^Arvix-[\d.]+\.apk$/i,'arvix-apk'],['workdrop-releases',/^WorkDrop-Setup-[\d.]+\.exe$/i,'wd-win'],['workdrop-releases',/^WorkDrop-[\d.]+\.apk$/i,'wd-apk']];
+var R=[['arvix-releases',/^Arvix-Setup-[\d.]+\.exe$/i,'arvix-win'],['arvix-releases',/^Arvix-[\d.]+-universal\.apk$/i,'arvix-apk'],['workdrop-releases',/^WorkDrop-Setup-[\d.]+\.exe$/i,'wd-win'],['workdrop-releases',/^WorkDrop-[\d.]+-universal\.apk$/i,'wd-apk']];
 if(!window.fetch||!document.querySelector('[data-dl]'))return;
 var lists={};
 R.forEach(function(r){
