@@ -1103,3 +1103,8 @@ html[data-theme=dark] .foot[data-light=color] .foot-g b,html[data-theme=dark] .f
 .faq-g details,.soc,.price,.vcard,.leds li,.wd-flow li{transition:transform .15s var(--ease)}
 .faq-g details:active,.soc:active,.leds li:active{transform:scale(.985)}
 .foot[data-light]:not([data-light=off]) .word span.hot{color:transparent;filter:brightness(1.18)}
+.bn-words{direction:ltr}.bn-wt{position:relative}html[dir=rtl] .bn-wt{direction:rtl}
+@media (min-width:1001px){.mm-c{display:grid;grid-auto-flow:column;grid-auto-columns:max-content;column-gap:44px;flex-wrap:nowrap}.mm-all{grid-row:2;grid-column:1/span 2}}
+.foot ul.mails{display:flex;flex-direction:row;flex-wrap:wrap;justify-content:center;gap:12px 28px;margin:0 auto 44px;max-width:none}
+.foot ul.mails li{display:flex;flex-direction:row;align-items:center;gap:10px}
+@media (max-width:600px){.lk-t{font-size:25px}.lk-ct{font-size:18px}.lk{margin-inline:-8px}.foot ul.mails{flex-direction:column;align-items:center}}
