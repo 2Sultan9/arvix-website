@@ -44,17 +44,55 @@ with sync_playwright() as p:
         safe(lambda: pg.keyboard.press('Control+KeyK')); safe(lambda: pg.wait_for_timeout(300)); safe(lambda: pg.keyboard.type('ت' if loc.startswith('ar') else 're')); safe(lambda: pg.wait_for_timeout(300)); safe(lambda: snap(pg, f'keys2-{tag}', '.ky-scr'))
         safe(lambda: into(pg, '.gm', 2200)); safe(lambda: snap(pg, f'map-{tag}', '.gmap'))
         safe(lambda: into(pg, '.dv', 1500)); safe(lambda: snap(pg, f'dev-{tag}', '.devs'))
-        safe(lambda: pg.click('.dv-seg button >> nth=2')); safe(lambda: pg.wait_for_timeout(1100)); safe(lambda: snap(pg, f'dev2-{tag}', '.dv-stage'))
-        safe(lambda: into(pg, '.leds', 700)); safe(lambda: pg.click('.leds li >> nth=1')); safe(lambda: pg.wait_for_timeout(900)); safe(lambda: snap(pg, f'xp-{tag}')); safe(lambda: pg.keyboard.press('Escape')); safe(lambda: pg.wait_for_timeout(700))
-        safe(lambda: into(pg, '.bn', 1200)); safe(lambda: snap(pg, f'band-{tag}', '.band'))
-        safe(lambda: pg.click('.bn-next')); safe(lambda: pg.wait_for_timeout(1300)); safe(lambda: snap(pg, f'band2-{tag}', '.band'))
-        safe(lambda: into(pg, '.lk', 2600)); safe(lambda: snap(pg, f'link-{tag}', '.link'))
+        def phone():
+            pg.click('.dv-seg button >> nth=2'); pg.wait_for_timeout(1100)
+            pg.locator('.phn-btn.up').dispatch_event('pointerdown'); pg.locator('.phn-btn.up').dispatch_event('pointerdown'); pg.wait_for_timeout(300)
+            snap(pg, f'dev2-{tag}', '.dv-stage')
+        safe(phone)
+        def lap():
+            pg.click('.dv-seg button >> nth=1'); pg.wait_for_timeout(1100)
+            pg.locator('.lap-keys button >> nth=20').dispatch_event('pointerdown'); pg.wait_for_timeout(40); snap(pg, f'dev3-{tag}', '.dv-stage')
+        safe(lap)
+        def leds():
+            into(pg, '.leds', 700)
+            if not mob: pg.hover('.leds li >> nth=2'); pg.wait_for_timeout(700); snap(pg, f'ledhover-{tag}', '.leds')
+            pg.click('.leds li >> nth=2'); pg.wait_for_timeout(200)
+            if mob: pg.click('.leds li >> nth=2')
+            pg.wait_for_timeout(800); snap(pg, f'lbx-{tag}'); pg.keyboard.press('Escape'); pg.wait_for_timeout(700)
+        safe(leds)
+        def wd():
+            into(pg, '.wdp', 700); pg.click('.wdp >> nth=3'); pg.wait_for_timeout(1000); snap(pg, f'wdp-{tag}'); pg.keyboard.press('Escape'); pg.wait_for_timeout(700)
+        safe(wd)
+        def band():
+            into(pg, '.bn', 1200); snap(pg, f'band-{tag}', '.band')
+            st = pg.locator('.bn-stage').bounding_box(); cx = st['x'] + st['width'] / 2; cy = st['y'] + st['height'] / 2
+            get = "(()=>{const s=[...document.querySelectorAll('.bn-s')].find(e=>e.getAttribute('aria-hidden')==='false');return s.getBoundingClientRect().left})()"
+            x0 = pg.evaluate(get)
+            pg.mouse.move(cx, cy); pg.mouse.down(); pg.mouse.move(cx + 60, cy, steps=4); pg.mouse.move(cx + 140, cy, steps=6); pg.wait_for_timeout(100)
+            x1 = pg.evaluate(get); errs.append(f'{tag} DRAG finger +140px -> slide moved {x1 - x0:+.0f}px')
+            pg.mouse.up(); pg.wait_for_timeout(1200); snap(pg, f'band2-{tag}', '.band')
+        safe(band)
+        def bento():
+            into(pg, '.bt', 1500)
+            if not mob: pg.hover('.bt-t >> nth=4')
+            else: pg.click('.bt-t >> nth=4')
+            pg.wait_for_timeout(500); snap(pg, f'link-{tag}', '.link')
+        safe(bento)
+        def batch():
+            into(pg, '.rig', 700); pg.click('.rig .go'); pg.wait_for_timeout(3600); snap(pg, f'batch-{tag}', '.rig')
+        safe(batch)
+        def price():
+            into(pg, '.tog', 700); snap(pg, f'price-{tag}', '#pricing' if pg.locator('#pricing').count() else '.tog')
+        safe(price)
+        def vers():
+            into(pg, '.ver', 700); snap(pg, f'vers-{tag}', '#versions' if pg.locator('#versions').count() else '.ver')
+        safe(vers)
+        def top():
+            pg.evaluate('window.scrollTo(0,0)'); pg.wait_for_timeout(600); snap(pg, f'top-{tag}', clip={'x': 0, 'y': 0, 'width': w, 'height': 844 if mob else 900})
+        safe(top)
         pg.evaluate("document.querySelector('.foot').scrollIntoView({block:'start'})"); pg.wait_for_timeout(700)
-        for k in ():
-            safe(lambda: snap(pg, f'foot{k}-{tag}'))
-            safe(lambda: pg.click('.lamp')); safe(lambda: pg.wait_for_timeout(500))
-        safe(lambda: pg.click('.cp >> nth=0')); safe(lambda: pg.wait_for_timeout(500)); safe(lambda: snap(pg, f'copy-{tag}', '.mails'))
-        r = pg.evaluate("({W:document.documentElement.clientWidth, sw:document.documentElement.scrollWidth, light:document.querySelector('.foot').getAttribute('data-light')})")
+        safe(lambda: snap(pg, f'foot-{tag}', '.foot'))
+        r = pg.evaluate("({W:document.documentElement.clientWidth, sw:document.documentElement.scrollWidth})")
         r['tag'] = tag; print(json.dumps(r))
         ctx.close()
     b.close()
