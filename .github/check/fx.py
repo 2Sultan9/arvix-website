@@ -83,7 +83,7 @@ with sync_playwright() as p:
             into(pg, '.rig', 700); pg.click('.rig .go'); pg.wait_for_timeout(4000); snap(pg, f'batch-{tag}', '.rig')
         safe(batch)
         def price():
-            into(pg, '.tog', 2200); snap(pg, f'price-{tag}', '#pricing' if pg.locator('#pricing').count() else '.tog')
+            into(pg, '.pk', 2600); errs.append(tag+' PRICE '+json.dumps(pg.evaluate("(()=>{const c=document.querySelector('.pk');const cols=[...c.querySelectorAll('.od-col')].map(x=>x.style.transform+'|'+getComputedStyle(x).transform);const r=c.getBoundingClientRect();return [c.className,cols.join(' ; '),Math.round(r.top),Math.round(r.height),innerHeight]})()"))); snap(pg, f'price-{tag}', '#pricing' if pg.locator('#pricing').count() else '.tog')
         safe(price)
         def vers():
             into(pg, '.ver', 700); snap(pg, f'vers-{tag}', '#versions' if pg.locator('#versions').count() else '.ver')
