@@ -1,0 +1,45 @@
+# Puts the site on https://arvixerp.com, the Cloudflare Pages project
+# "webarvixerp" (the web app is another project, "arvixerp"). Publishes only when
+# someone presses "Run workflow"; a push to claude/publish-test only lists the files.
+# Secrets: CLOUDFLARE_API_TOKEN, CLOUDFLARE_ACCOUNT_ID.
+name: نشر الموقع التعريفي
+on:
+  workflow_dispatch:
+  push:
+    branches: ['claude/publish-test']
+permissions:
+  contents: read
+concurrency: deploy-site
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Files
+        run: |
+          mkdir "$RUNNER_TEMP/site"
+          rsync -a --exclude .git --exclude .github --exclude .gitignore --exclude .assetsignore --exclude wrangler.jsonc --exclude '*.md' ./ "$RUNNER_TEMP/site/"
+          echo "$GITHUB_SHA" > "$RUNNER_TEMP/site/version.txt"
+          test -f "$RUNNER_TEMP/site/index.html"
+          cd "$RUNNER_TEMP/site" && find . -type f | sort | head -100
+      - name: Deploy
+        if: github.event_name == 'workflow_dispatch'
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          if [ -z "$CLOUDFLARE_API_TOKEN" ] || [ -z "$CLOUDFLARE_ACCOUNT_ID" ]; then
+            echo "::error::The Cloudflare keys are missing. Run setup_publishing.ps1 on the laptop first."
+            exit 1
+          fi
+          npx --yes wrangler@4 pages deploy "$RUNNER_TEMP/site" --project-name webarvixerp --branch main
+          for i in 1 2 3 4 5 6; do
+            sleep 10
+            [ "$(curl -fsS "https://arvixerp.com/version.txt?$GITHUB_RUN_ID$i" || true)" = "$GITHUB_SHA" ] && { echo "arvixerp.com shows this version."; exit 0; }
+          done
+          echo "::error::Deployed, but arvixerp.com does not show it. Check which project holds the domain."
+          exit 1

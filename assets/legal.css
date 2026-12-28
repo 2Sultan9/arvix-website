@@ -1,0 +1,12 @@
+/* privacy.html, terms.html: long-form reading pages on the showcase theme */
+.legal{max-width:820px;margin:0 auto;padding:clamp(110px,14vw,160px) var(--m) 80px}
+.legal article+article{margin-top:72px;padding-top:56px;border-top:1px solid var(--line)}
+.legal h1{font-size:clamp(40px,7vw,84px);margin-bottom:12px}
+.legal .upd{color:var(--dim);font-size:15px;margin-bottom:32px}
+.legal h2{font-size:22px;font-weight:800;margin:36px 0 10px;color:var(--green-hi)}
+.legal p{margin:0 0 14px;color:var(--txt)}
+.legal ul{list-style:disc;padding-inline-start:22px;display:grid;gap:8px;margin:0 0 14px}
+.legal a{color:var(--green-hi)}
+.legal [lang=ar]{font-family:var(--f-ar);font-size:18px;line-height:1.8}
+.legal [lang=ar] h1{font-family:var(--f-ar);font-stretch:100%;text-transform:none;line-height:1.1}
+.foot .copy a{color:var(--dim);text-decoration:none}.foot .copy a:hover{color:var(--green-hi)}

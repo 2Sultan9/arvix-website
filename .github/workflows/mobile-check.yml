@@ -1,0 +1,34 @@
+# Opens the site in headless Chrome on phone, tablet and desktop sizes, in Arabic and
+# English, light and dark, and saves screenshots and a width report. Publishes nothing.
+name: فحص الموقع على الجوال
+on:
+  push:
+    branches: ['claude/project-thread-79ipl0']
+    paths: ['.github/check/run']
+permissions:
+  contents: read
+concurrency: mobile-check
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Chrome
+        run: pip install playwright==1.49.1 pillow && python -m playwright install --with-deps chromium
+      - name: Check
+        run: |
+          python -m http.server 8080 --bind 127.0.0.1 >/dev/null 2>&1 &
+          sleep 2
+          T=http://127.0.0.1:8080; [ -s .github/check/target ] && T=$(head -1 .github/check/target)
+          for pg in / /ar.html; do echo "LINKS $pg"; curl -sL "$T$pg" | grep -oE 'releases/download/v[0-9.]+/[A-Za-z-]+[0-9.]+\.(exe|apk)|youtube\.com/@[A-Za-z_.]+|facebook\.com/share/[A-Za-z0-9]+|instagram\.com/[a-z.]+|wa\.me/[0-9]+|tiktok|linkedin|x\.com/|r62ZGEpplco' | sort -u; done
+          python .github/check/mobile.py "$T" out
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: mobile-check
+          path: out
+          retention-days: 3

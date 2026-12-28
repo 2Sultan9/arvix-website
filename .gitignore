@@ -1,0 +1,15 @@
+# Local Netlify folder
+.netlify
+
+# wrangler files
+.wrangler
+.dev.vars*
+!.dev.vars.example
+.env*
+!.env.example
+
+.wrangler/
+.claude/
+.taste-skill/
+*.local
+
